@@ -9,11 +9,14 @@
 %\usepackage{showframe}
 \usepackage[capitalise]{cleveref}
 \Crefname{subsection}{Subsection}{Subsections}
+\usepackage{stmaryrd}
+\usepackage[margin=1in]{geometry}
 
 \let\tilde\widetilde
+\let\hat\widehat
 
 
-\newtheorem{thm}{Theorem}[section]
+\newtheorem{thm}{Theorem}[subsection]
 \newtheorem*{mainconj}{Conjecture}
 \newtheorem*{mainthm}{Theorem}
 \newtheorem{cor}[thm]{Corollary}
@@ -23,7 +26,7 @@
 \theoremstyle{definition}
 \newtheorem{dfn}[thm]{Definition}
 \newtheorem{rmk}[thm]{Remark}
-\newtheorem{xmp}[thm]{Example}
+\newtheorem{ex}[thm]{Example}
 \newtheorem{ntn}[thm]{Notation}
 
 
@@ -39,8 +42,8 @@
 \newcommand{\ZZ}{\mathbf Z}
 
 \DeclareMathOperator{\Spec}{\operatorname{Spec}}
-\DeclareMathOperator{\gldim}{\operatorname{gl.dim}}
-\DeclareMathOperator{\projdim}{\operatorname{proj.dim}}
+\DeclareMathOperator{\gldim}{\operatorname{gl{.}dim}}
+\DeclareMathOperator{\projdim}{\operatorname{proj{.}dim}}
 \DeclareMathOperator{\End}{\operatorname{End}}
 \DeclareMathOperator{\Hom}{\operatorname{Hom}}
 \DeclareMathOperator{\Ann}{\operatorname{Ann}}
@@ -54,6 +57,10 @@
 \DeclareMathOperator{\h}{\operatorname{ht}}
 \DeclareMathOperator{\Cl}{\operatorname{C\ell}}
 \DeclareMathOperator{\ev}{\operatorname{ev}}
+\DeclareMathOperator{\GL}{\operatorname{GL}}
+\DeclareMathOperator{\Irr}{\operatorname{Irr}}
+\DeclareMathOperator{\Sym}{\operatorname{Sym}}
+\DeclareMathOperator{\CM}{\operatorname{CM}}
 
 \DeclareMathOperator{\Mod}{\mathsf{Mod}}
 \DeclareMathOperator{\add}{\mathsf{add}}
@@ -99,11 +106,11 @@ Following the survey \cite[\S K]{Leu12}, it is natural to extend the concept of 
 
 \bigbreak
 
-Motivated by the question posed in \cite{FMS19}, we explore the conditions upon which $M=\Fe R$ defines a noncommutative (crepant) resolution of singularities of a local ring $(R,\fm,k)$ of positive characteristic for large enough $e$. Explicitly, let $R$ be a ring of characteristic $p>0$. The ring $R$ carries a natural ring endomorphism $F$ defined by $F(r)=r^{p}$, called the \emph{Frobenius}. The \emph{Frobenius pushforward} of $R$, or more generally of any $R$-module $M$, is an $R$-module $F_{*}M=\{F_{*}m\mid m\in M\}$ with the addition of $M$ and scalar multiplication given by $rF_{*}m=F_{*}(r^{p}m)$. As $F$ is an endomorphism, one can naturally define the \emph{$e$th iterate} of this construction, $\Fe M$, for any $e\in\NN$; scalar multiplication is of course $r\Fe m=\Fe(r^{p^{e}}m)$. In some places, $\Fe M$ is written $^{e}M$, but we will not do this. 
+Motivated by a question posed in \cite{FMS19}, we explore the conditions upon which $M=\Fe R$ defines a noncommutative (crepant) resolution of singularities of a local ring $(R,\fm,k)$ of positive characteristic for large enough $e$. Explicitly, let $R$ be a ring of characteristic $p>0$. The ring $R$ carries a natural ring endomorphism $F$ defined by $F(r)=r^{p}$, called the \emph{Frobenius}. The \emph{Frobenius pushforward} of $R$, or more generally of any $R$-module $M$, is an $R$-module $F_{*}M=\{F_{*}m\mid m\in M\}$ with the addition of $M$ and scalar multiplication given by $rF_{*}m=F_{*}(r^{p}m)$. As $F$ is an endomorphism, one can naturally define the \emph{$e$th iterate} of this construction, $\Fe M$, for any $e\in\NN$; scalar multiplication is of course $r\Fe m=\Fe(r^{p^{e}}m)$. In some places, $\Fe M$ is written $^{e}M$, but we will not do this. 
 
 \bigbreak
 
-The Frobenius allows us to define characteristic $p$ singularity types on $R$, called $F$-singularities. We say that $R$ is \emph{(strongly) $F$-regular} if for every $c\in R^{\circ}$, where $R^{\circ}$ is the complement of the minimal primes, there exists $e\gg0$ such that the map $R\to\Fe R$ defined by $1\mapsto\Fe c$ splits. Strongly $F$-regular rings are a particularly ``mild" class of $F$-singularities, in that they are in some sense ``close" to regular rings, and that the strongly $F$-regular condition implies many other kinds of $F$-singularities which may be more poorly behaved.
+The Frobenius allows us to define characteristic $p$ singularity types on $R$, called $F$-singularities. We say that $R$ is \emph{(strongly) $F$-regular} if for every $c\in R^{\circ}$, where $R^{\circ}$ is the complement of the minimal primes, there exists $e\gg0$ such that the map $R\to\Fe R$ defined by $1\mapsto\Fe c$ splits. Strongly $F$-regular rings are a particularly ``mild" class of $F$-singularities, in that they are in some sense ``close" to regular rings, and that the strongly $F$-regular condition implies many other kinds of $F$-singularities which may be more poorly behaved. \todo{too wishy washy for a paper}
 
 \bigbreak
 
@@ -121,11 +128,11 @@ Rings which are FFRT are automatically \emph{$F$-finite}, which means that $F_{*
 
 In \cite{FMS19}, the following conjecture is proposed.
 
-\begin{conj}[Faber-Muller-Smith]\label{conj:FMS}
+\begin{conj}[Faber-Muller-Smith, Secs.\ 1.1-1.2]\label{conj:FMS}
 If $R$ is strongly $F$-regular and has FFRT, then the ring $\Lambda=\End_{R}(\Fe R)$ has finite global dimension for $e\gg0$.
 \end{conj}
 
-\noindent This conjecture is addressed in \cref{sec:sFreg_FFRT}. In the first subsection, we demonstrate that $\Lambda=\End_{R}(\Fe R)$ is a noncommutative resolution. In the second subsection, we explore necessary and sufficient conditions for the resolution to be crepant as well.
+\noindent This conjecture is addressed in \cref{sec:sFreg_FFRT}. In certain cases it is pursued all the way to a noncommutative crepant resolution. \todo{Outline how it is addressed in the section.}
 
 \bigbreak
 
@@ -143,13 +150,13 @@ If $(R,\fm,k)$ has characteristic $p>0$, then one is led naturally through analo
 
 \bigbreak
 
-\begin{thm}
+\begin{conj}
 Let $R$ be a \todo{some class of ring} of characteristic $p>0$. If $R$ has a noncommutative \todo{crepant?} resolution, then $R$ has $F$-rational singularities.
-\end{thm}
+\end{conj}
 
 \bigbreak
 
-There are various kinds of $F$-singularities, related among each other in analogous ways to the characteristic $0$ case. In particular, a ring which is $F$-rational is also \emph{$F$-injective}, and if $R$ is in addition Gorenstein, then $R$ is strongly $F$-regular and hence \emph{$F$-split} and \emph{$F$-pure} as well. Thus to progress on the conjecture, proving that the existence of a noncommutative resolution forces $R$ to have any $F$-singularity type is meaningful, via the relationships espoused here.
+There are various kinds of $F$-singularities, related among each other in analogous ways to the characteristic $0$ case. In particular, a local ring $(R,\fm)$ which is $F$-rational is also \emph{$F$-injective} ($H_{\fm}^{i}(R)\to F_{*}H_{\fm}^{i}(R)$ is injective for all $i$), and if $R$ is in addition Gorenstein, then $R$ is strongly $F$-regular and hence \emph{$F$-split} (the Frobenius splits) and \emph{$F$-pure} (the Frobenius is pure; i.e., $\id\otimes F^{e}\colon M\to M\otimes\Fe R$ is injective for all $M$) as well. Thus to progress on the conjecture, proving that the existence of a noncommutative resolution forces $R$ to have any $F$-singularity type is meaningful, via the relationships espoused here.
 
 \bigbreak
 
@@ -174,7 +181,7 @@ Throughout, let:
 
 \bigbreak
 
-When $R$ is reduced, $\Fe R\cong\Rpe$, the ring of $p^{e}$th roots of elements of $R$, and the Frobenius $R\hookrightarrow\Fe R$\footnote{$R$ is reduced if and only if $R\to \Fe R$ is injective for some (equivalently for all) $e$.} can be identified with the inclusion $R\subseteq\Rpe$. We will write $\Rpe$ for $\Fe R$ when we are taking $R$ to be reduced. Frequently, $R$ will be reduced, since $F$-split (hence $F$-pure and $F$-injective) rings are reduced \cite[\S2]{MP21}, $F$-rational rings are normal \cite[Prop.\ ~4.4]{MP21}, and $F$-finite strongly $F$-regular rings are normal domains \cite[Lem.\ ~3.2, Cor.\ ~3.8]{MP21}, hence all reduced as well.
+When $R$ is reduced, $\Fe R$ is isomorphic to $\Rpe$ the ring of $p^{e}$th roots of elements of $R$, and the Frobenius $R\hookrightarrow\Fe R$ can be identified with the inclusion $R\subseteq\Rpe$. Note that the injectivity of $\hookrightarrow\Fe R$ for some (indeed for all) $e$ is equivalent to $R$ being reduced. We will write $\Rpe$ for $\Fe R$ when we are taking $R$ to be reduced. Frequently, $R$ will be reduced, since $F$-split (hence $F$-pure and $F$-injective) rings are reduced \cite[\S2]{MP21}, $F$-rational rings are normal \cite[Prop.\ ~4.4]{MP21}, and $F$-finite strongly $F$-regular rings are normal domains \cite[Lem.\ ~3.2, Cor.\ ~3.8]{MP21}, hence all reduced as well. \todo{Maybe kill this paragraph, I don't actually really ever do this}
 
 \bigbreak
 
@@ -188,43 +195,286 @@ This material is based upon work supported by the National Science Foundation un
 
 \section{\texorpdfstring{$\End_{R}(\Rpe)$}{End\_R(R\^{}(1/p\^{}e))} for strongly \texorpdfstring{$F$}{F}-regular FFRT rings \texorpdfstring{$R$}{R}}\label{sec:sFreg_FFRT}
 
-Throughout, fix the notation of \cref{subsec:notation}. Let $\Lambda=\End_{R}(\Fe R)$. 
+Throughout, fix the notation of \cref{subsec:notation}. \todo{Outline subsections}
 
 \bigbreak
 
+\subsection{Proof of the conjecture for tame quotient singularities}\label{subsec:tame_quotient_singularities}
+
+We prove \cref{conj:FMS} for small tame quotient singularities. If $R=S^{G}$ with $S=k[x_{1},\ldots,x_{n}]$ a polynomial ring (or $S=k\llbracket x_{1},\ldots,x_{n}\rrbracket$ a formal power series ring) over a perfect field $k$ of characteristic $p>0$, $V$ an $n$-dimensional $k$-vector space, and $G\subseteq\GL(V)$ a finite small subgroup with $p\nmid\lvert G\rvert$, then for all $e\gg0$ the endomorphism ring $\Lambda_{e}=\End_{R}(\Fe R)$ has finite global dimension; in fact, $\Lambda_{e}$ is Morita equivalent to the skew group algebra $S\#G$ and is therefore a noncommutative crepant resolution of $R$ with $\gldim\Lambda_{e}=\dim R$. This strictly generalizes the simplicial-toric case of \cite[Thm.\ 7.2]{FMS19}.
+
+\bigbreak
+
+Before establishing this result, we begin with a tool due to \cite{FMS19} which applies to a much more general setting than just the ring of invariants setting we have described here.
+
+\begin{rmk}\label{rmk:calculating_gldim_on_simples}
+We can apply \cite[Sec.\ 6.2]{FMS19} to a much wider class of objects than their proposition states, even though their proof as written applied to a specific context. For the sake of being explicit, we spell this out but the idea is entirely due to \cite{FMS19}.
+
+For this remark only, let $R$ be any commutative noetherian ring of characteristic $p>0$, not necessarily just a ring of invariants. Let $\Lambda_{e}$ be $\End_{R}(\Fe R)$ for any fixed $e$. For any $R$-module $M$, $\Hom_{R}(\Fe R,M)$ is a right $\Lambda_{e}$-module via the action $f\varphi=f\circ\varphi$ where $f\in\Hom_{R}(\Fe R,M)$ and $\varphi\in\Lambda_{e}$. This gives rise to a functor
+\begin{align*}
+\Hom_{R}(\Fe R,-)\colon\Mod_{R}\to\Mod_{\Lambda_{e}}
+\end{align*}
+which restricts to an equivalence
+\begin{align*}
+\Hom_{R}(\Fe R,-)\colon\add(\Fe R)\xra{\sim}\proj(\Lambda_{e}),
+\end{align*}
+where $\add(\Fe R)$ is the subcategory of finite direct sums of summands of $\Fe R$, and $\proj(\Lambda_{e})$ is the subcategory of finitely generated projective (right) $\Lambda_{e}$-modules. This equivalence has the adjunction
+\begin{align*}
+-\otimes_{\Lambda_{e}}\Fe R\dashv\Hom_{R}(\Fe R,-).
+\end{align*}
+
+The equivalence between $\add(\Fe R)$ and $\proj(\Lambda_{e})$ gives a functorial bijection between the indecomposable summands of $\Fe R$ and the indecomposable projective $\Lambda_{e}$-modules. Therefore, for each indecomposable summand $M_{i}$ of $\Fe R$, the corresponding $\Lambda_{e}$-module $P_{i}:=\Hom_{R}(\Fe R,M_{i})$ is an indecomposable projective $\Lambda_{e}$-module, and indeed every indecomposable projective $\Lambda_{e}$-module is of this form.
+
+\cite{FMS19} uses this characterization in the following way: each $P_{i}$ has a maximal submodule $N_{i}$, and every simple $\Lambda_{e}$-module $S_{i}$ is isomorphic to $P_{i}/N_{i}$. Their calculation of $\gldim(\Lambda_{e})$ then proceeds by calculating each $\projdim(S_{i})$ via an explicit finite length complex over $M_{i}$ that, under the $\Hom$ functor, produce a projective resolution of $S_{i}$. The finite length complexes over $M_{i}$ relied heavily on the toric structure they took as hypotheses, so here our stories diverge, as it is not necessarily apparent to us how to explicitly construct such complexes for generic tame quotient singularities. Nevertheless, we can still obtain a finite global dimension statement without calculating projective dimensions directly by appeal to the McKay correspondence.
+\end{rmk}
+
+Now we return to the refined setting established before the remark, in which we shall prove \cref{conj:FMS} for tame quotient singularities.
+
+\bigbreak
+
+Throughout, let $k$ be a perfect field of characteristic $p>0$, let $V=k^{n}$ be a finite dimensional $k$-vector space, and let $G\subseteq\GL(V)$ be a finite subgroup with $p\nmid\lvert G\rvert$. We say that this setup of such a $V$ and $G$ is \emph{non-modular}, or \emph{tame}.
+
+\bigbreak
+
+We further assume $G$ is \emph{small}, meaning that $G$ contains no pseudo-reflections. Without loss of generality one can always assume this by the Chevalley-Shepherd-Todd theorem by passing to the polynomial invariant ring of the reflection subgroup \cite{Bro09}.
+
+\bigbreak
+
+Let $S=k[x_{1},\ldots,x_{n}]$, i.e., $S=\Sym_{k}(V)$. Note \emph{mutatis mutandis} one equally can consider $S=k\llbracket x_{1},\ldots,x_{n}\rrbracket$ and the same argument we give will hold. Let $R=S^{G}$ and note that $R$ is a normal Cohen-Macaulay domain of dimension $n$. To be concise, regardless of choice of $S$, $R$ can be expressed as a ring satisfying
+\begin{align*}
+\hat{R}\cong(k\llbracket x_{1},\ldots,x_{n}\rrbracket)^{G}
+\end{align*}
+where $\hat{R}$ is the completion of $R$. Furthermore, note that $S$ is a finite $R$-module of rank $\lvert G\rvert$. The following is well-known to experts and in fact independent of characteristic in this tame case.
+
+\bigbreak
+
+For each irreducible $kG$-representation $\rho\in\Irr(G)$ with underlying space $V_{\rho}$, set $M_{\rho}:=(S\otimes_{k}V_{\rho})^{G}$. Note that since $G$ is finite, so too is $\Irr(G)$ and therefore also the collection of $M_{\rho}$. By the non-modular McKay correspondence for small $G$ \cite{Aus86}, \cite[Ch.\ 10-11]{Yos90}, \cite[Ch.\ 5]{LW12}, the collection of $M_{\rho}$ are exactly the indecomposible maximal Cohen-Macaulay $R$-modules. Furthermore, $R$ has finite Cohen-Macaulay type since this collection is finite, and as $R$-modules, we can express $S$ as
+\begin{align*}
+S\cong\bigoplus_{\rho\in\Irr(G)}M_{\rho}^{\oplus\dim V_{\rho}}.
+\end{align*}
+The McKay correspondence further yields that $S\#G\cong\End_{R}(S)$, and that it is a noncommutative crepant resolution of $R$ with explicit global dimension $\gldim(S\#G)=\dim R=n$ \cite{IW14}.
+
+\bigbreak
+
+With the following facts established, we turn to our result.
+
+\begin{thm}\label{thm:tame_quotient_singularities}
+Suppose $k$, $V$, $G$, $S$, and $R$ are as above. Explicitly, suppose $k$ is a perfect field of characteristic $p>0$, $V$ is an $n$-dimensional $k$-vector space, $G$ is a finite small subgroup of $\GL(V)$ such that $p\nmid\lvert G\rvert$, $S$ is $k[x_{1},\ldots,x_{n}]$ or $k\llbracket x_{1},\ldots,x_{n}\rrbracket$, and $R=S^{G}$. There exists an integer $e_{0}\geq0$ such that for every $e\geq e_{0}$:
+\begin{enumerate}
+\item $\displaystyle\Fe R\cong\bigoplus_{\rho\in\Irr(G)}M_{\rho}^{\oplus m(e,\rho)}$, and $m(e,\rho)>0$ for \emph{every} $\rho\in\Irr(G)$;
+\item $\add_{R}(\Fe R)=\add_{R}(S)=\CM(R)$, where $\CM(R)$ is the category of maximal Cohen-Macaulay modules of $R$, i.e., the full subcategory of finitely generated $R$-modules whose depth equals $\dim R$;
+\item $\Lambda_{e}:=\End_{R}(\Fe R)$ is Morita equivalent to $S\#G$, so in particular $\gldim\Lambda_{e}=\dim R=n$ and in fact $\Lambda_{e}$ is homologically homogeneous, hence a noncommutative crepant resolution of $R$.
+\end{enumerate}
+In particular, \cref{conj:FMS} holds for such an $R$.
+\end{thm}
+
+Note that this extends \cite[Prop.\ 7.5]{FMS19} in two ways: first, we treat all tame quotient singularities, not only simplicial toric ones, and second, we obtain the crepant conclusion directly via a Morita equivalence between the endormorphism ring and $S\#G$, rather than by constructing explicit resolutions of the simple modules.
+
+Additionally, note that we have yet to explicitly state that $R$ satisfies the hypotheses of \cref{conj:FMS}. Indeed, in \cref{cor:S^G_is_sFreg} we will show that $R$ is strongly $F$-regular, and in \cref{cor:S^G_is_FFRT} we will show that $R$ has FFRT.
+
+\bigbreak
+
+We will prove \cref{thm:tame_quotient_singularities} after establishing some preliminary results. Throughout the rest of this subsection, fix an $e>0$ and let $q=p^{e}$.
+
+\begin{rmk}\label{rmk:G-invariants_commute_with_frob}
+It is an easy observation that $\Fe R\cong(\Fe S)^{G}$. The group $G$ inherits an action on $\Fe S$ from $S$ defined by $g(\Fe s)=\Fe(gs)$. This action commutes with the $R$-module structure since $g(t^{q})=(gt)^{q}$. The functor $\Fe(-)$ is just restriction of scalars along $F^{e}\colon R\to R$ which is finite, so $(-)^{G}$ commutes with it; in particular since $R=S^{G}$,
+\begin{align*}
+\Fe R=\Fe(S^{G})\cong(\Fe S)^{G},
+\end{align*}
+as claimed.
+\end{rmk}
+
+\begin{lem}\label{lem:g-invariant_exactness}
+Let $V$ be a $n$-dimensional vector space of a perfect field $k$ of characteristic $p$. If $G$ is a subgroup of $\GL(V)$ satisfying $p\nmid\lvert G\rvert$, then the functor $(-)^{G}$ taking $G$-invariants is exact.
+\end{lem}
+
+\begin{proof}
+Since $p\nmid\lvert G\rvert$, the Reynolds operator
+\begin{align*}
+\frac{1}{\lvert G\rvert}\sum_{g\in G}g
+\end{align*}
+is a $G$-equivariant $R$-linear projection onto the invariants. Thus every module $M$ splits as a direct sum of $M^{G}$ and the kernel of the Reynolds operator. By the splitting lemma, $(-)^{G}$ is exact.
+\end{proof}
+
+\begin{cor}\label{cor:S^G_is_sFreg}
+Under the hypotheses of \cref{lem:g-invariant_exactness}, the ring of invariants of a regular ring is strongly $F$-regular. In particular, if $S$ is $k[x_{1},\ldots,x_{n}]$ or $k\llbracket x_{1},\ldots,x_{n}\rrbracket$ and $R=S^{G}$, then $R$ is strongly $F$-regular.
+\end{cor}
+
+\begin{proof}
+By \cite{HH89}, a direct summand of a regular ring is strongly $F$-regular. Apply \cref{lem:g-invariant_exactness} to $M=S$; it shows $R=S^{G}$ is a direct summand of the regular $S$.
+\end{proof}
+
+Recall the \emph{skew group algebra} $S\#G$ which is defined as follows. As a module, 
+\begin{align*}
+S\#G=\bigoplus_{g\in G}Sg
+\end{align*}
+is the free left $S$-module with basis $G$; i.e., an element of $S\#G$ is a finite formal sum of $s_{g}g$ with $s_{g}\in S$. The multiplication is skewed, or twisted, by the following relation: multiplication in $S$ or in $G$ is typical, but commuting a group element past a scalar twists it as so:
+\begin{align*}
+(s_{g}g)(s_{g'}g')=s_{g}g(s_{g'})gg'.
+\end{align*}
+
+\begin{lem}\label{lem:FeS_is_projective_skew_module}
+Let $k$ be a perfect field of characteristic $p$, let $V$ be an $n$-dimensional $k$-vector space, let $G$ be a subgroup of $\GL(V)$ such that $p\nmid\lvert G\rvert$, and let $S$ be $k[x_{1},\ldots,x_{n}]$ or $k\llbracket x_{1},\ldots,x_{n}\rrbracket$. The \emph{a priori} abelian group $\Fe S$ is in fact a left projective module of the skew group algebra $S\#G$.
+\end{lem}
+
+\begin{proof}
+It is quickly verified by the direct calculation
+\begin{align*}
+g(s\Fe t)=(gs)(g\Fe t)
+\end{align*}
+using \cref{rmk:G-invariants_commute_with_frob} that $\Fe S$ is a left-$S\#G$ module. 
+
+Since $k$ is perfect and $S$ is regular, $\Fe S$ is a free $S$-module of rank $q^{n}$, and $\Fe S$ has an $S$-basis
+\begin{align*}
+\{\Fe(x^{a})\mid a\in\{0,\ldots,q-1\}^{n}\}.
+\end{align*}
+To promote this to a comparison between $\Fe S$ and $S\#G$, note that any left $S\#G$-module that is projective over $S$ will be projective over $S\#G$ since $p\nmid\lvert G\rvert$, because $S\#G$ is separable over $S$; this can be realized via the element 
+\begin{align*}
+\frac{1}{\lvert G\rvert}\sum_{g\in G}g\otimes g^{-1}.
+\end{align*}
+Thus every $S$-split surjection of $S\#G$-modules is in fact $S\#G$-split as well. Therefore, $\Fe S$ is a projective $S\#G$-module, as claimed.
+\end{proof}
+
+\begin{rmk}\label{rmk:FeS_decomposition}
+The indecomposable projective $S\#G$-modules are exactly those of the form $S\otimes_{k}V_{\rho}$ for $\rho\in\Irr(G)$. Note by \cref{lem:FeS_is_projective_skew_module} that $\Fe S$ is one such indecomposable projective. Every $S\otimes_{k}V_{\rho}$ has an associated graded endomorphism ring $\End_{S\#G}(S\otimes_{k}V_{\rho})$ which is isomorphic to $\End_{kG}(V_{\rho})=k$. Since $k$ is local and $S$ and $S\#G$ are $\NN$-graded and module-finite over $S$, we may apply the graded Krull-Schmidt theorem to obtain an isomorphism
+\begin{align*}
+\Fe S\cong\bigoplus_{\rho\in\Irr(G)}(S\otimes_{k}V_{\rho})^{\oplus m(e,\rho)}
+\end{align*}
+as $S\#G$-modules. Furthermore, $\sum_{\rho}m(e,\rho)\dim V_{\rho}=\rank_{S}\Fe S=q^{n}$.
+\end{rmk}
+
+\begin{cor}\label{cor:S^G_is_FFRT}
+Let $k$ be a perfect field of characteristic $p$, let $V$ be an $n$-dimensional $k$-vector space, let $G$ be a subgroup of $\GL(V)$ satisfying $p\nmid\lvert G\rvert$, let $S$ be $k[x_{1},\ldots,x_{n}]$ or $k\llbracket x_{1},\ldots,x_{n}\rrbracket$, and let $R=S^{G}$. The ring $R$ has FFRT.
+\end{cor}
+
+\begin{proof}
+Using \cref{lem:g-invariant_exactness} and the calculation decomposing $\Fe S$ as an $S\#G$-module in \cref{rmk:FeS_decomposition}, we get
+\begin{align*}
+\Fe R\cong(\Fe S)^{G}\cong\left(\bigoplus_{\rho\in\Irr(G)}(S\otimes_{k}V_{\rho})^{\oplus m(e,\rho)}\right)^{G}=\bigoplus_{\rho\in\Irr(G)}M_{\rho}^{\oplus m(e,\rho)},
+\end{align*}
+where the final identification is by construction of $M_{\rho}$. Since the collection of such $M_{\rho}$ is finite, $R$ has FFRT.
+\end{proof}
+
+We now have sufficient juice to prove the main claim of this section, \cref{thm:tame_quotient_singularities}.
+
+\begin{proof}[Proof of \cref{thm:tame_quotient_singularities}]
+We have already proven half of (1) in \cref{cor:S^G_is_FFRT}.
+
+First, we will show that for $e\gg0$, $m(e,\rho)>0$, which is to say that large enough $e$ ensures that every $M_{\rho}$ nontrivially appears in the direct sum decomposition of $\Fe R$. From the proof of \cref{cor:S^G_is_FFRT}, the multiplicity $m(e,\rho)$ of $M_{\rho}$ in $\Fe R$ is equal to the multiplicity of $S\otimes_{k}V_{\rho}$ in $\Fe S$, which can be read off from the fiber at the maximal ideal $\fm=(x_{1},\ldots,x_{n})$ as follows.
+\begin{align*}
+\Fe S\otimes_{S}k=\frac{\Fe S}{\fm\Fe S}=\Fe\left(\frac{S}{(x_{1}^{q},\ldots,x_{n}^{q})}\right),
+\end{align*}
+since $\fm\Fe S=\Fe(\fm^{[q]}S)=\Fe(x_{1}^{q},\ldots,x_{n}^{q})$. Write $A_{e}=S/(x_{1}^{q},\ldots,x_{n}^{q})$ so that the above has shown $\Fe S\otimes_{S}k=\Fe A_{e}$. We now can see that $m(e,\rho)$ is the multiplicity of $V_{\rho}$ in the $G$-representation $\Fe A_{e}$. Since $k$ is perfect, $\Fe(-)$ permutes $\Irr(G)$, sending $\rho\colon G\to\GL(V_{\rho})$ to $\rho^{(q)}$, obtained by applying $a\mapsto a^{q}$ to matrix entries, and this is a bijection of $\Irr(G)$ with inverse $\rho\mapsto\rho^{(1/q)}$. Thus under $\Fe(-)$ the set of multiplicites are merely shuffled, and hence
+\begin{align*}
+m(e,\rho)=[A_{e}:V_{\rho^{(1/q)}}].
+\end{align*}
+Therefore $m(e,\rho)>0$ for all $\rho$ if and only if every irreducible occurs in $A_{e}$. As graded $G$-representations, $A_{e}\supseteq\bigoplus_{d\leq n(q-1)}\Sym^{d}(V)$. Since $G$ is a subgroup of $\GL(V)$, $V$ is a faithful representation, and along with the fact that $p\nmid\lvert G\rvert$, we can deduce that every irreducible $V_{\sigma}$ occurs in $\Sym^{d_{\sigma}}(V)$ for some $d_{\sigma}$ depending on $\sigma$, by Burnside-Molien \cite[Ch.\ 2]{Ben93}. Let $d_{0}=\max_{\sigma}d_{\sigma}$. Let $e_{0}$ satisfy $n(p^{e_{0}}-1)\geq d_{0}$. This ensures that $m(e,\rho)>0$ for all $\rho$ and all $e\geq e_{0}$. Therefore (1) is shown.
+
+To show (2), we use the fact that $S$ and $\Fe R$ decompose into sums of $M_{\rho}$ along with fact (1). In particular, for $e\geq e_{0}$, since both $S$ and $\Fe R$ have the exact same indecomposable summands $M_{\rho}$, they generate the same additive subcategories, which furthermore is all of $\CM(R)$ by finite Cohen-Macaulay type.
+
+Finally, set $\Lambda_{e}=\End_{R}(\Fe R)$. For (3), use \cref{rmk:calculating_gldim_on_simples}, from which we know $\Hom_{R}(N,-)\colon\add_{R}(N)\xrightarrow{\sim}\proj(\End_{R}(N))$. Since $\add_{R}(\Fe R)=\add_{R}(S)$ by (2), the categories $\proj(\Lambda_{e})$ and $\proj(S\#G)$ are equivalent, so $\Lambda_{e}$ and $S\#G\cong\End_{R}(S)$ are Morita equivalent. Since global dimension and homological homogeneity are Morita invariant, $\gldim\Lambda_{e}=\gldim(S\#G)=\dim R=n$, and $\Lambda_{e}$ is homologically homogeneous. Since $R$ is Cohen-Macaulay, $\Fe R$ is maximal Cohen-Macaulay, hence reflexive, and therefore $\Lambda_{e}$ is a noncommutative crepant resolution of $R$.
+\end{proof}
+
+\begin{rmk}
+We comment on the relationship to \cite{FMS19} in this result.
+
+A normal affine toric variety is a finite quotient singularity precisely when it is simplicial. This forces $G$ to be a finite abelian group, which is automatically tame as long as $p\nmid\lvert G\rvert$. In this setting, \cite[Prop.\ 7.5]{FMS19} produced a noncommutative crepant resolution; \cref{thm:tame_quotient_singularities} recovers this result and extends it to all small tame $G$, including nonabelian. Nonsimplicial affine toric singularities are quotients by tori, not by finite groups, and our result does not extend to this case. This lines up with \cite[Prop.\ 7.9]{FMS19}, where such rings are only shown to have a (noncrepant) noncommutative resolution in general, though bespoke constructions may yield a crepant one in certain cases \cite[Ex.\ 7.10]{FMS19}.
+\end{rmk}
+
+\begin{rmk}\label{rmk:tame_quotient_effective_bound_e}
+Note that while this proof is less directly constructive than that of \cite{FMS19}, in that it does not build the projective resolutions of the simple modules explicitly, it does give an effective bound $e_{0}$. Any $e$ such that $p^{e}\geq1+\frac{1}{n}\max_{\sigma}d_{\sigma}$ will work, where $d_{\sigma}$ is the least degree in which $V_{\sigma}$ occurs in $\Sym(V)$. When $G$ is abelian, $d_{\sigma}\leq\lvert G\rvert$, so $p^{e_{0}}\gtrsim\lvert G\rvert/n$. Thus we know explicitly the eventual behavior of $\gldim\End_{R}(\Fe R)$; after this $e_{0}$ it is constant and equal to $\dim R$.
+\end{rmk}
+
+\begin{rmk}
+The perfectness of $k$ is not essential to our argument. If $k$ is merely $F$-finite with $[k:k^{p}]<\infty$, then $\Fe S$ is still $S$-free of finite rank $[k:k^{p}]^{e}q^{n}$. The remarks, lemmas, and corollaries before \cref{thm:tame_quotient_singularities} are unchanged. In the proof of \cref{thm:tame_quotient_singularities} itself, while $k$ may not be perfect, such a $k$ still satisfies the fact that $\Sym(V_{k^{1/q}})$ contains every irreducible, which is sufficient to prove our result.
+\end{rmk}
+
+\subsection{A reduction of the FMS conjecture}\label{subsec:a_reduction_of_conj_fms}
+
+The content of \cref{subsec:tame_quotient_singularities} and in particular the commentary in \cref{rmk:tame_quotient_effective_bound_e} highlight an important fact about \cref{conj:FMS} that holds in general. Notice that we were able to explicitly deduce the effective bound $e_{0}$ satisfying $\gldim\Lambda_{e}<\infty$ for all $e\geq e_{0}$, as opposed to a general statement for $e\gg0$ but without a precise bound on $e$. The reductions we were able to make hold in general, and therefore the statement of \cref{conj:FMS} can be refined to a \emph{single} finite-dimensional statement about one fixed algebra.
+
+\bigbreak
+
+For a strongly $F$-regular FFRT ring $R$ of characteristic $p>0$ with FFRT summands $M_{1},\ldots,M_{s}$, let
+\begin{align*}
+M:=\bigoplus_{i=1}^{s}M_{i}
+\end{align*}
+and let $\Gamma=\End_{R}(M)$. Of course for every $e$ we already have that
+\begin{align*}
+\Fe R\cong\bigoplus_{i=1}^{s}M_{i}^{n(e,i)}
+\end{align*}
+with $n(e,i)\geq0$ by definition of FFRT.
+
+\bigbreak
+
+Our claim is that $\Lambda_{e}:=\End_{R}(\Fe R)$ for $e\gg0$, such as in the statement of \cref{conj:FMS}, is Morita equivalent to $\Gamma$; therefore it is necessary and sufficient to show that $\gldim\Gamma<\infty$ if one wishes to show that $\gldim\Lambda_{e}<\infty$ for all $e\gg0$. Moreover, this immediately reduces \cref{conj:FMS} not only to a condition on the single $\Gamma$ as opposed to the countable collection $\{\Lambda_{e}\mid e\gg0\}$, but it also grants us a proof of the conjecture whenever $\add(\Fe R\mid e\geq0)=\CM(R)$, i.e., whenever the Frobenius summands exhaust the finitely many maximal Cohen-Macaulay indecomposables.
+
+\bigbreak
+
+We know from \cref{rmk:calculating_gldim_on_simples} that for every $e$, $\Hom_{R}(\Fe R,-)$ restricts to an equivalence between $\add(\Fe R)$ and $\proj(\Lambda_{e})$. Moreover, it is immediately apparent by the above construction that $\add(\Fe R)\cong\add(M)$; they have the same indecomposable summands and hence the same additive closure. Since Morita equivalence preserves global dimension, $\gldim\Lambda_{e}=\gldim\Gamma$.
+
+\begin{thm}\label{thm:occurrence}
+If $R$ is a strongly $F$-regular FFRT ring of characteristic $p>0$, then the collection of indecomposable summands $M_{i}$ of $\Fe R$ such that $n(e,i)>0$ grows monotonically as $e$ increases. Moreover, there exists $e_{0}\geq0$ such that for all $i$, $n(e,i)>0$.
+\end{thm}
+
+\begin{proof}
+We establish some notation. We will consider specific subsets $T\subseteq\{1,\ldots,s\}$. In particular, let $T(e)=\{i\in\{1,\ldots,s\}\mid n(e,i)>0\}$. Therefore the statement of this theorem can be translated into the claim that $T(e)\subseteq T(e')$ for all $e'\geq e$, and that there exists $e_{0}$ such that $T(e)=\{1,\ldots,s\}$ for all $e\geq e_{0}$.
+
+To show this, since $R$ is strongly $F$-regular and hence $F$-split, $R$ is a direct summand of $F_{*}R$, i.e., $F_{*}R\cong R\oplus C$ as $R$-modules for some module $C$. Since $\Fe(-)$ is additive, $F_{*}^{e+1}R=\Fe(F_{*}R)\cong\Fe R\oplus\Fe C$, so $\Fe R$ is a direct summand of $F_{*}^{e+1}R$. Therefore $\Fe R$ is a summand of $F_{*}^{e'}R$ for all $e'\geq e$. Since summands of summands are summands, $T(e)\subseteq T(e')$.
+
+Since the $M_{i}$ are by definition the FFRT indecomposables of $R$, each $M_{i}$ does occur as a summand of $F_{*}^{e_{i}}R$ for some $e_{i}$, i.e., there exists $e_{i}$ such that $n(e_{i},i)>0$. Let $e_{0}=\max_{i}e_{i}$. Thus by monotonicity, $T(e)=\{1,\ldots,s\}$ for all $e\geq e_{0}$, as desired.
+\end{proof}
+
+\begin{cor}\label{cor:reduction}
+Let $R$ be a strongly $F$-regular FFRT ring of characteristic $p>0$. Let $\Lambda_{e}:=\End_{R}(\Fe R)$, let $M:=\bigoplus_{i=1}^{s}M_{i}$ where $M_{i}$ are the FFRT summands of $R$, and let $\Gamma:=\End_{R}(M)$. The following are equivalent.
+\begin{enumerate}
+\item $\gldim\Lambda_{e}<\infty$ for $e\gg0$;
+\item $\gldim\Gamma<\infty$.
+\end{enumerate}
+In other words, \cref{conj:FMS} for $R$ is equivalent to a single homological statement about one fixed algebra.
+\end{cor}
+
+\begin{proof}
+Apply \cref{thm:occurrence} and \cref{rmk:calculating_gldim_on_simples}; $\add(\Fe R)\cong\add(M)$ and $\Lambda_{e}$ is Morita equivalent to $\Gamma$, whence $\gldim\Lambda_{e}=\gldim\Gamma$.
+\end{proof}
+
+\begin{cor}
+Let $R$ be a strongly $F$-regular FFRT Cohen-Macaulay complete local ring of characteristic $p>0$. Let $M_{i}$ be the FFRT indecomposables, let $M:=\bigoplus_{i}^{s}M_{i}$, and let $\Gamma:=\End_{R}(M)$. If the Frobenius summands exhaust the maximal Cohen-Macaulay indecomposable modules, i.e., $\add(\Fe R\mid e\geq0)\cong\CM(R)$, or equivalently $R$ has finite Cohen-Macaulay type and every indecomposable maximal Cohen-Macaulay module occurs as a summand of $\Fe R$, then $\Gamma$ is the Auslander algebra of $\CM(R)$; namely, $\Gamma$ has finite global dimension $\max\{2,\dim R\}$. Moreover, $R$ satisifies \cref{conj:FMS}.
+\end{cor}
+
+\begin{proof}
+Since $M$ contains $R$ and every maximal Cohen-Macaulay indecomposable, $M$ is an additive generator of $\CM(R)$. By Auslander's theorem on rings of finite Cohen-Macaulay type \cite{AU86} \cite{LW12}, $R$ is an isolated singularity and $\gldim\Gamma=\max\{2,\dim R\}<\infty$. Apply \cref{cor:reduction}.
+\end{proof}
+
+\begin{ex}
+If $R=S^{G}$ is a small tame quotient singularity (see \cref{subsec:tame_quotient_singularities}), then $\Gamma$ is Morita equivalent to the skew group algebra $S\#G$, so
+\begin{align*}
+\gldim\Gamma=\gldim(S\#G)=\gldim\Lambda_{e}=\dim R 
+\end{align*}
+for $e\gg0$, and \cref{conj:FMS} holds, moreover the resolution is crepant, as we showed directly in \cref{thm:tame_quotient_singularities}.
+\end{ex}
+
+\begin{rmk}
+This reduction is more powerful than just a transition from a statement about infinitely many $\Lambda_{e}$ to a single $\Gamma$. The $R$-algebra $\Gamma$ is module-finite, it is amenable to Auslander-Reiten theory, and is the right target of an adjacency matrix $A=(a_{ij})$ calculation, where $a_{ij}$ record the multiplicities in
+\begin{align*}
+F_{*}M_{i}\cong\bigoplus_{j}M_{j}^{a_{ij}}
+\end{align*}
+When $R$ is strongly $F$-regular hence $F$-split, $R$ is a summand of every $F_{*}M_{i}$ and this suggests that $A$-driven approximations of the $M_{i}$ by $\add(M)$ should terminate, in a sense that needs to be made precise; we suspect but cannot \todo{yet} articulate that it should be some contraction or finiteness property of $A$.
+\end{rmk}
+
 \subsection{NCRs}\label{subsec:sFreg_FFRT_NCR}
+
+\phantom{x}
+
+\bigbreak
+
+\todo{This section is a little old and is written with the goal of attempting the conjecture in general -- created before the tame quotient singularity result. Keeping it for now but it will eventually evolve into either the general proof or more specific cases like tame quotients. There's currently not much in here interesting at the moment, or if it is, it might already be stated elsewhere.}
 
 Our goal in this subsection is to address \cref{conj:FMS}, which we do in \cref{thm:sFreg_FFRT_implies_gldim_fin}. After a further comment, we see $\Lambda$ is a noncommutative resolution in \cref{cor:sFreg_FFRT_implies_NCR}, and in the following subsection, we explore when $\Lambda$ is furthermore crepant. Our first task is to establish the finite global dimension condition $\gldim(\Lambda)<\infty$.
 
 \bigbreak
 
-\begin{rmk}\label{rmk:calculating_gldim_on_simples}
-Just as in \cite[Prop.\ ~6.3]{FMS19}\footnote{The argument in 6.3 is given in a different specific case but, reiterated here, holds in our setting $\Lambda=\End_{R}(\Fe R)$ too.}, given any arbitrary $M\in\Mod_{R}$, $\Hom_{R}(\Fe R,M)$ is a right $\Lambda$-module via the action $f\cdot\varphi=f\circ\varphi$ for elements $f\in\Hom_{R}(\Fe R,M)$ and $\varphi\in\Lambda$. Thus we have a functor
-\begin{align*}
-\Hom_{R}(\Fe R,\Arg)&\colon\Mod_{R}\to\Mod_{\Lambda}
-\intertext{which restricts to an equivalence}
-\Hom_{R}(\Fe R,\Arg)&\colon\add(\Fe R)\xra{\sim}\proj(\Lambda)
-\end{align*}
-between $\add(\Fe R)$, the subcategory of finite direct sums of summands of $\Fe R$ and $\proj(\Lambda)$, the subcategory of finitely generated projective (right) $\Lambda$-modules, given by the adjunction
-\begin{align*}
-\Arg\otimes_{\Lambda}\Fe R\dashv\Hom_{R}(\Fe R,\Arg).
-\end{align*}
-The equivalence $\add(\Fe R)\simeq\proj(\Lambda)$ gives a functorial bijection between the indecomposable summands of $\Fe R$ and the indecomposable projective $\Lambda$-modules. 
-
-\bigbreak
-
-Therefore, for each indecomposable summand $M_{i}$ of $\Fe R$, the corresponding $\Lambda$-module $P_{i}:=\Hom_{R}(\Fe R,M_{i})$ is an indecomposable projective $\Lambda$-module, and every indecomposable projective $\Lambda$-module is of this form. Each $P_{i}$ has a maximal submodule $N_{i}$, and every simple $\Lambda$-module $S_{i}$ is isomorphic to $P_{i}/N_{i}$.
-
-\bigbreak
-
-This benefits us, as to calculate $\gldim(\Lambda)$, it suffices to calculate $\projdim(S_{i})$ for all simple $\Lambda$-modules, which we will see are a finite list, and then
-\begin{align*}
-\gldim(\Lambda)=\max_{i\in\{1,\ldots,s\}}\left\{\projdim(S_{i})\mid S_{i}\text{ is a simple $\Lambda$-module}\right\}.
-\end{align*}
-In fact, with finitely many $S_{i}$, to show $\gldim(\Lambda)<\infty$ it suffices to show that each $S_{i}$ has \emph{some} finite projective resolution; that is, we need not produce minimal projective resolutions\footnote{Though, note that without minimal projective resolutions, checking if a noncommutative resolution is \emph{crepant} becomes a bigger challenge.}. \todo{Delete the previous sentence if we \emph{can} manage to produce minimal resolutions of $S_{i}$s.}
-\end{rmk}
-
-\bigbreak
+\todo{I just moved \cref{rmk:calculating_gldim_on_simples} from here, so the flow is off -- revise when you have results}
 
 Using this remark, we now address \cref{conj:FMS}. Recall that $F$-finite strongly $F$-regular rings are normal domains, hence reduced, so $\Fe R\cong\Rpe$. 
 
@@ -242,7 +492,7 @@ Since $R$ is FFRT, we may decompose $\Rpe$ as
 \begin{align*}
 \Rpe\cong\bigoplus_{i=1}^{s}M_{i}^{n(e,i)}
 \end{align*}
-for $n(e,i)\in\NN\cup\{0\}$. By \cref{rmk:calculating_gldim_on_simples}, there are finitely many simple $\Lambda$-modules (in fact, there are $s$ of them), and they are given by the quotient of each $\Hom_{R}(\Rpe,M_{i})$ by its unique maximal submodule.
+for $n(e,i)\in\NN\cup\{0\}$. By \cref{rmk:calculating_gldim_on_simples}, there are finitely many simple $\Lambda$-modules (in fact, there are at most $s$ of them, and in fact exactly $s$ for $e\gg0$ by \cref{thm:occurrence}), and they are given by the quotient of each $\Hom_{R}(\Rpe,M_{i})$ by its unique maximal submodule.
 
 \bigbreak
 
@@ -275,19 +525,48 @@ Next, we want to understand the conditions under which $\Fe R$ is reflexive and 
 
 \bigbreak
 
-\begin{prop}
-Let $(R,\fm,k)$ be a local noetherian valuation ring of characteristic $p>0$. If $\Rpe$ is reflexive, then $R$ is regular. That is, if $R$ is not regular, then $\Lambda=\End_{R}(\Rpe)$ is not a crepant resolution.
-\end{prop}
+% \todo{Are the following two props even worth anything?}
+
+% \begin{prop}[Kunz]
+% Let $R$ be an $F$-finite noetherian ring of characteristic $p>0$. The following are equivalent.
+% \begin{enumerate}
+% \item $R$ is regular;
+% \item $\Fe R$ is a flat $R$-module for some (equivalently all) $e\geq1$;
+% \item $\Fe R$ is a projective $R$-module \cite[Thm.\ 2.1]{Kun69}.
+% \end{enumerate}
+% In particular, if $\Fe R$ is a projective (e.g., free) generator, then $R$ is regular. Hence if $R$ is not regular then $\Lambda=\End_{R}(\Rpe)$ is not a crepant resolution.
+% \end{prop}
+
+% \begin{prop}
+% Let $R$ be an $F$-finite normal domain of characteristic $p>0$.
+% \begin{enumerate}
+% \item $\Fe R\cong\Rpe$ is reflexive for every $e$.
+% \item $\Fe $R is maximal Cohen-Macaulay if and only if $R$ is Cohen-Macaulay. In particular, if $\dim R\leq2$, then $R$ is Cohen-Macaulay, hence $\Fe R$ is maximal Cohen-Macaulay.
+% \end{enumerate}
+% Hence let $R$ be a Cohen-Macaulay normal $F$-finite ring. $\Lambda=\End_{R}(\Fe R)$ is a noncommutative crepant resolution if and only if $\gldim\Lambda<\infty$ and $\Lambda$ is homologically homogeneous.
+% \end{prop}
 
 \bigbreak
 
-\begin{proof}
-Since $\Rpe$ is reflexive, it is torsion free \cite[Tag 0AV0]{SP}. As $R$ is a valuation ring, $\Rpe$ is flat \cite[Tag 0539]{SP}. By Kunz's theorem \cite[Thm.\ 2.1]{Kun69}, $R$ is regular.
-\end{proof}
+\begin{ex}[{\cite[Thms.\ 6.1, 7.2]{FMS19}}]
+If $R$ is an affine coordinate ring of a non simplicial affine toric variety over $k$ a perfect field of characteristic $p>0$, then $R$ is strongly $F$-regular and FFRT so $\Lambda=\End_{R}(\Fe R)$, $e\gg0$, is a noncommutative resolution by \cite[Thm.\ 6.1]{FMS19} (or \cref{thm:tame_quotient_singularities}) but not crepant by \cite[Thm.\ 7.2]{FMS19}.
+\end{ex}
 
 \bigbreak
 
-\todo{Perhaps the above is \emph{too} quaint. We should do better and then maybe turn it into a remark at best.}
+This suggests (but ought to be refined if we actually can produce more proofs in the previous section) that perhaps in characteristic $p>0$, among strongly $F$-regular FFRT rings, tame quotient singularities are the analogue to simplicial:
+
+\begin{conj}
+Let $R$ be a normal Gorenstein strongly $F$-regular FFRT ring of characteristic $p>0$. $\Lambda=\End_{R}(\Fe R)$ is a noncommutative crepant resolution of $R$ for $e\gg0$ if and only if $R$ is a tame quotient singularity.
+\end{conj}
+
+\bigbreak
+
+Is this conjecture true? Man I dunno. One data point doesn't seem like a lot of traction to be honest.
+
+\bigbreak
+
+\todo{Any blood in this stone?:} A module $M$ is \emph{modifying} if $\End_{R}(M)$ is maximal Cohen-Macaulay, and \emph{maximal modifying} if also maximal with respect to this property. Maximal modifying $M$ is equivalent to checking whether $\add(M)=\{X\text{ reflexive}\mid\End_{R}(M\oplus X)\text{ is maximal Cohen-Macaulay}\}$. \cite[Prop.\ 1.13]{IW14} gives $R$ some esoteric hypotheses and then claims an equivalence between $\End_{R}(M)$ being an NCCR, $M$ being maximal modifying, and CT (cluster tilting) property. (I am paraphrasing so this can't be taken as gospel; if we're going to use these facts I need to nail down the precise statements.) Most likely, not every $\Fe R$, $e\gg0$, will be maximal modifying. When is it? Can this align with tame quotients?
 
 \bigbreak 
 
@@ -435,6 +714,10 @@ Since $\gldim(\Lambda)=n<\infty$, given any $\Lambda$-module $N$, $\projdim(N)\l
 
 By \cite[Cor.\ ~2.1]{DITV15}, if $R$ is a semilocal normal domain with a noncommutative resolution, then the divisor class group $\Cl(R)$ is a finitely generated abelian group. \todo{Does this influence what $F$-singularties $R$ can have? In the characteristic $0$ setting, \cite[Cor.\ ~3.3]{DITV15} uses this very fact to show $R$ is rational, so there may be some hope to use this to somehow deduce $F$-rational. This approach is probably our best hope, because it's a statement about $R$ directly. Contrast that to a proof solely using the NC(C)R properties, which would probably have to navigate the endomorphism ring $\Lambda$ back into terms of $R$ to eventually conclude what singularities $R$ has, which seems harder.}
 
+Partial answer to the todo: it kiiinda does and doesn't. While \cite[Cor.\ 2.1]{DITV15} is characteristic-independent, it only guarantees rational singularities. In characteristic $p>0$ that's strictly weaker than $F$-rationality (but the converse \emph{does} hold: \cite{Smi97}). We do have ``rational implies $F$-rational" for $p\gg0$ \cite{Har98}, but a counterexample is a Du Val (rational double point) e.g. $E_{8}$ which is rational in all characteristic but not $F$-regular (hence not $F$-rational because $E_{8}$ is Gorenstein) for $p\leq5$. Thus a proof needs something more than just ``$\dim2$, normal, NCR $\Rightarrow$ $F$-rational," like \cref{thm:tame_quotient_singularities} which carries a tameness hypothesis. (Note to future self I'm not claiming \cref{thm:tame_quotient_singularities} says something it doesn't; there's a brief but trivial translation here. Plus while I didn't explicitly prove the claim, clearly the hypotheses of \cref{thm:tame_quotient_singularities} are stronger than $F$-rational and the conclusion is that $R$ has an NC(C)R, so it's kinda a silly example, hence not called out as a theorem.) This actually also lines up with the $F$-singularities of quotients: tame quotients are split summands of regular rings hence strongly $F$-regular, vs an example like $k\llbracket x,y\rrbracket^{G}$ where $p\mid\lvert G\rvert$ can be normal and rational but not $F$-regular/$F$-rational. Tameness isn't required though; non-tame examples of $F$-rational singularities exist (e.g. just take $p>5$ above). Tameness is merely sufficient not necessarily necessary.
+
+\bigbreak\hrule\bigbreak
+
 When $R$ is normal and Cohen-Macaulay, $\omega_{R}$ is a rank one reflexive module and hence is in bijection with an element in $\Cl(R)$ \cite[(14.10)]{Hoc11}. 
 \end{proof}
 
@@ -444,7 +727,15 @@ When $R$ is normal and Cohen-Macaulay, $\omega_{R}$ is a rank one reflexive modu
 
 \begin{thebibliography}{99}
 
-\bibitem[AL02]{AL02} I.\ M.\ Aberbach, G.\ J.\ Leuschke, \emph{The F-signature and strong F-regularity}, Math Res. Lett., 10.1 (2003): 51--56.
+% \bibitem[AL02]{AL02} I.\ M.\ Aberbach, G.\ J.\ Leuschke, \emph{The F-signature and strong F-regularity}, Math Res. Lett., 10.1 (2003): 51--56.
+
+\bibitem[AU86]{AU86} M.\ Auslander, L.\ Unger, \emph{Isolated singularities and existence of almost split sequences}, In Representation Theory II Groups and Orders: Proceedings of the Fourth International Conference on Representations of Algebras held in Ottawa, Canada, August 16–25, 1984, pp. 194-242. Berlin, Heidelberg: Springer Berlin Heidelberg, (2006).
+
+\bibitem[Aus86]{Aus86} M.\ Auslander, \emph{Rational singularities and almost split sequences}, Trans. Amer. Math. Soc., 293(2) (1986): 511--531.
+
+\bibitem[Ben93]{Ben93} D.\ J.\ Benson, \emph{Polynomial invariants of finite groups}, Vol. 190. Cambridge University Press, 1993.
+
+\bibitem[Bro09]{Bro09} A.\ Broer, \emph{On Chevalley–Shephard–Todd’s theorem in positive characteristic}, Symmetry and Spaces: In Honor of Gerry Schwarz. Boston: Birkhäuser Boston, (2009): 21--34.
 
 \bibitem[DFI15]{DFI15} H.\ Dao, E.\ Faber, C.\ Ingalls, \emph{Noncommutative (crepant) desingularizations and the global spectrum of commutative rings}, Algebras and Representation Theory 18.3 (2015): 633--664.
 
@@ -452,19 +743,27 @@ When $R$ is normal and Cohen-Macaulay, $\omega_{R}$ is a rank one reflexive modu
 
 \bibitem[FMS19]{FMS19} E.\ Faber, G.\ Muller, K.\ E.\ Smith, \emph{Non-commutative resolutions of toric varieties}, Advances in Mathematics 351 (2019): 236--274.
 
+\bibitem[Har98]{Har98} N.\ Hara, \emph{A characterization of rational singularities in terms of injectivity of Frobenius maps}, American Journal of Mathematics 120, no. 5 (1998): 981--996.
+
+\bibitem[HH89]{HH89} M.\ Hochster, C.\ Huneke, \emph{Tight closure and strong F-regularity}, Mémoires de la Société Mathématique de France 38 (1989): 119--133.
+
 \bibitem[HH94]{HH94} M.\ Hochster, C.\ Huneke, \emph{F-regularity, test elements, and smooth base change}, Transactions of the American Mathematical Society (1994): 1--62.
 
 \bibitem[Hoc11]{Hoc11} M.\ Hochster, \emph{Local cohomology}, Unpublished notes available online at \mbox{\url{https://dept.math.lsa.umich.edu/~hochster/615W11/loc.pdf}} (2011).
 
-\bibitem[Kun69]{Kun69} E.\ Kunz, \emph{Characterizations of regular local rings of characteristic p}, American Journal of Mathematics 91.3 (1969): 772--784.
+\bibitem[IW14]{IW14} O.\ Iyama, M.\ Wemyss. \emph{Maximal modifications and Auslander–Reiten duality for non-isolated singularities}, Inventiones mathematicae 197, no. 3 (2014): 521--586.
+
+% \bibitem[Kun69]{Kun69} E.\ Kunz, \emph{Characterizations of regular local rings of characteristic p}, American Journal of Mathematics 91.3 (1969): 772--784.
 
 \bibitem[Leu12]{Leu12} G.\ J.\ Leuschke, \emph{Non-commutative crepant resolutions: scenes from categorical geometry}, Progress in commutative algebra 1 (2012): 293--361.
+
+\bibitem[LW12]{LW12} G.\ J.\ Leuschke, R.\ Wiegand, \emph{Cohen-macaulay representations}, No. 181. American Mathematical Soc., 2012.
 
 \bibitem[MP21]{MP21} L.\ Ma, T.\ Polstra, \emph{F-singularities: a commutative algebra approach}, Preprint available online at \mbox{\url{https://www.math.purdue.edu/\~ma326/F-singularitiesBook.pdf}} (2021).
 
 \bibitem[Rei83]{Rei83} M.\ Reid, \emph{Minimal models of canonical 3-folds}, Adv. Stud. Pure Math 1 (1983): 131--180.
 
-\bibitem[Shi11]{Shi11} T.\ Shibuta, \emph{One-dimensional rings of finite F-representation type}, Journal of Algebra 332.1 (2011): 434--441.
+% \bibitem[Shi11]{Shi11} T.\ Shibuta, \emph{One-dimensional rings of finite F-representation type}, Journal of Algebra 332.1 (2011): 434--441.
 
 \bibitem[Smi97]{Smi97} K.\ E.\ Smith, \emph{F-rational rings have rational singularities,} American Journal of Mathematics 119.1 (1997): 159--180.
 
@@ -472,11 +771,15 @@ When $R$ is normal and Cohen-Macaulay, $\omega_{R}$ is a rank one reflexive modu
 
 \bibitem[SVdB97]{SVdB97} K.\ E.\ Smith, M.\ Van den Bergh, \emph{Simplicity of rings of differential operators in prime characteristic}, Proceedings of the London Mathematical Society 75.1 (1997): 32--62.
 
-\bibitem[SP]{SP} The Stacks Project Authors, {\em Stacks Project}, Available online at \mbox{\url{https://stacks.math.columbia.edu}} (2023).
+% \bibitem[SP]{SP} The Stacks Project Authors, {\em Stacks Project}, Available online at \mbox{\url{https://stacks.math.columbia.edu}} (2023).
 
 \bibitem[SVdB08]{SVdB08} J.\ T.\ Stafford, M.\ Van den Bergh, \emph{Noncommutative resolutions and rational singularities}, Michigan Mathematical Journal 57 (2008): 659--674.
 
+% \bibitem[Van04]{Van04} M.\ Van den Bergh, \emph{Non-commutative crepant resolutions}, In The Legacy of Niels Henrik Abel: The Abel Bicentennial, Oslo, 2002, pp. 749-770. Berlin, Heidelberg: Springer Berlin Heidelberg, 2004.
+
 \bibitem[Wei94]{Wei94} C.\ A.\ Weibel, \emph{An introduction to homological algebra}, Cambridge Studies in Advanced Math., 38, Cambridge Univ. Press, 1994.
+
+\bibitem[Yos90]{Yos90} Y.\ Yoshino, \emph{Cohen-Macaulay modules over Cohen-Macaulay rings}, Cambridge Studies in Advanced Math., 146, Cambridge Univ. Press, 1990.
 
 \end{thebibliography}
 
