@@ -249,7 +249,7 @@ where $\hat{R}$ is the completion of $R$. Furthermore, note that $S$ is a finite
 
 \bigbreak
 
-For each irreducible $kG$-representation $\rho\in\Irr(G)$ with underlying space $V_{\rho}$, set $M_{\rho}:=(S\otimes_{k}V_{\rho})^{G}$. Note that since $G$ is finite, so too is $\Irr(G)$ and therefore also the collection of $M_{\rho}$. By the non-modular McKay correspondence for small $G$ \cite{Aus86}, \cite[Ch.\ 10-11]{Yos90}, \cite[Ch.\ 5]{LW12}, the collection of $M_{\rho}$ are exactly the indecomposible maximal Cohen-Macaulay $R$-modules. Furthermore, as $R$-modules, we can express $S$ as
+For each irreducible $kG$-representation $\rho\in\Irr(G)$ with underlying space $V_{\rho}$, set $M_{\rho}:=(S\otimes_{k}V_{\rho})^{G}$. Note that since $G$ is finite, so too is $\Irr(G)$ and therefore also the collection of $M_{\rho}$. By the non-modular McKay correspondence for small $G$ in dimension $\dim R=2$, \cite{Aus86}, \cite[Ch.\ 10-11]{Yos90}, \cite[Ch.\ 5]{LW12}, the collection of $M_{\rho}$ are exactly the indecomposible maximal Cohen-Macaulay $R$-modules. Furthermore, in any dimension, as $R$-modules, we can express $S$ as
 \begin{align*}
 S\cong\bigoplus_{\rho\in\Irr(G)}M_{\rho}^{\oplus\dim V_{\rho}}.
 \end{align*}
@@ -377,7 +377,9 @@ Since $G$ is a subgroup of $\GL(V)$, $V$ is a faithful representation, and along
 
 To show (2), we use the fact that $S$ and $\Fe R$ decompose into sums of $M_{\rho}$ along with fact (1). In particular, for $e\geq e_{0}$, since both $S$ and $\Fe R$ have the exact same indecomposable summands $M_{\rho}$, they generate the same additive subcategories, which for $\dim R=2$ is all of $\CM(R)$ by finite Cohen-Macaulay type \cite{Aus86}, \cite[Ch.\ 10-11]{Yos90}, \cite[Ch.\ 5]{LW12}.
 
-Finally, set $\Lambda_{e}=\End_{R}(\Fe R)$. For (3), use \cref{rmk:calculating_gldim_on_simples}, from which we know $\Hom_{R}(N,-)\colon\add_{R}(N)\xrightarrow{\sim}\proj(\End_{R}(N))$. Since $\add_{R}(\Fe R)=\add_{R}(S)$ by (2), the categories $\proj(\Lambda_{e})$ and $\proj(S\#G)$ are equivalent, so $\Lambda_{e}$ and $S\#G\cong\End_{R}(S)$ are Morita equivalent. Since global dimension and homological homogeneity are Morita invariant, $\gldim\Lambda_{e}=\gldim(S\#G)=\dim R=n$, and $\Lambda_{e}$ is homologically homogeneous. Since $R$ is Cohen-Macaulay, $\Fe R$ is maximal Cohen-Macaulay, hence reflexive, and therefore $\Lambda_{e}$ is a noncommutative crepant resolution of $R$.
+Finally, set $\Lambda_{e}=\End_{R}(\Fe R)$. For (3), use \cref{rmk:calculating_gldim_on_simples}, from which we know $\Hom_{R}(N,-)\colon\add_{R}(N)\xrightarrow{\sim}\proj(\End_{R}(N))$. Since $\add_{R}(\Fe R)=\add_{R}(S)$ by (2), the categories $\proj(\Lambda_{e})$ and $\proj(S\#G)$ are equivalent, so $\Lambda_{e}$ and $S\#G\cong\End_{R}(S)$ are Morita equivalent. Since global dimension and homological homogeneity are Morita invariant, $\gldim\Lambda_{e}=\gldim(S\#G)=\dim R=n<\infty$, and therefore $\Lambda_{e}$ is a noncommutative resolution of $R$. 
+
+Since $R$ is Cohen-Macaulay, $\Fe R$ is maximal Cohen-Macaulay, hence reflexive. If further $G\subseteq\SL(V)$, then $R$ is Gorenstein and $S\#G$, hence $\Lambda_{e}$, is homologically homogeneous. Consequently, the resolution is moreover crepant.
 \end{proof}
 
 \begin{rmk}
