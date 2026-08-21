@@ -61,6 +61,7 @@
 \DeclareMathOperator{\Irr}{\operatorname{Irr}}
 \DeclareMathOperator{\Sym}{\operatorname{Sym}}
 \DeclareMathOperator{\CM}{\operatorname{CM}}
+\DeclareMathOperator{\SL}{\operatorname{SL}}
 
 \DeclareMathOperator{\Mod}{\mathsf{Mod}}
 \DeclareMathOperator{\add}{\mathsf{add}}
@@ -201,7 +202,7 @@ Throughout, fix the notation of \cref{subsec:notation}. \todo{Outline subsection
 
 \subsection{Proof of the conjecture for tame quotient singularities}\label{subsec:tame_quotient_singularities}
 
-We prove \cref{conj:FMS} for small tame quotient singularities. If $R=S^{G}$ with $S=k[x_{1},\ldots,x_{n}]$ a polynomial ring (or $S=k\llbracket x_{1},\ldots,x_{n}\rrbracket$ a formal power series ring) over a perfect field $k$ of characteristic $p>0$, $V$ an $n$-dimensional $k$-vector space, and $G\subseteq\GL(V)$ a finite small subgroup with $p\nmid\lvert G\rvert$, then for all $e\gg0$ the endomorphism ring $\Lambda_{e}=\End_{R}(\Fe R)$ has finite global dimension; in fact, $\Lambda_{e}$ is Morita equivalent to the skew group algebra $S\#G$ and is therefore a noncommutative crepant resolution of $R$ with $\gldim\Lambda_{e}=\dim R$. This strictly generalizes the simplicial-toric case of \cite[Thm.\ 7.2]{FMS19}.
+We prove \cref{conj:FMS} for small tame quotient singularities. If $R=S^{G}$ with $S=k[x_{1},\ldots,x_{n}]$ a polynomial ring (or $S=k\llbracket x_{1},\ldots,x_{n}\rrbracket$ a formal power series ring) over a perfect field $k$ of characteristic $p>0$, $V$ an $n$-dimensional $k$-vector space, and $G\subseteq\GL(V)$ a finite small subgroup with $p\nmid\lvert G\rvert$, then for all $e\gg0$ the endomorphism ring $\Lambda_{e}=\End_{R}(\Fe R)$ has finite global dimension; in fact, $\Lambda_{e}$ is Morita equivalent to the skew group algebra $S\#G$ and is therefore a noncommutative resolution of $R$ with $\gldim\Lambda_{e}=\dim R$. This strictly generalizes the simplicial-toric case of \cite[Thm.\ 7.2]{FMS19}. $\Lambda_{e}$ is furthermore crepant when $G\subseteq\SL(V)$, not merely $\GL(V)$.
 
 \bigbreak
 
@@ -248,11 +249,11 @@ where $\hat{R}$ is the completion of $R$. Furthermore, note that $S$ is a finite
 
 \bigbreak
 
-For each irreducible $kG$-representation $\rho\in\Irr(G)$ with underlying space $V_{\rho}$, set $M_{\rho}:=(S\otimes_{k}V_{\rho})^{G}$. Note that since $G$ is finite, so too is $\Irr(G)$ and therefore also the collection of $M_{\rho}$. By the non-modular McKay correspondence for small $G$ \cite{Aus86}, \cite[Ch.\ 10-11]{Yos90}, \cite[Ch.\ 5]{LW12}, the collection of $M_{\rho}$ are exactly the indecomposible maximal Cohen-Macaulay $R$-modules. Furthermore, $R$ has finite Cohen-Macaulay type since this collection is finite, and as $R$-modules, we can express $S$ as
+For each irreducible $kG$-representation $\rho\in\Irr(G)$ with underlying space $V_{\rho}$, set $M_{\rho}:=(S\otimes_{k}V_{\rho})^{G}$. Note that since $G$ is finite, so too is $\Irr(G)$ and therefore also the collection of $M_{\rho}$. By the non-modular McKay correspondence for small $G$ \cite{Aus86}, \cite[Ch.\ 10-11]{Yos90}, \cite[Ch.\ 5]{LW12}, the collection of $M_{\rho}$ are exactly the indecomposible maximal Cohen-Macaulay $R$-modules. Furthermore, as $R$-modules, we can express $S$ as
 \begin{align*}
 S\cong\bigoplus_{\rho\in\Irr(G)}M_{\rho}^{\oplus\dim V_{\rho}}.
 \end{align*}
-The McKay correspondence further yields that $S\#G\cong\End_{R}(S)$, and that it is a noncommutative crepant resolution of $R$ with explicit global dimension $\gldim(S\#G)=\dim R=n$ \cite{IW14}.
+The McKay correspondence further yields that $S\#G\cong\End_{R}(S)$, and that it is a noncommutative resolution of $R$ with explicit global dimension $\gldim(S\#G)=\dim R=n$, crepant when $G\subseteq\SL(V)$ \cite{IW14}.
 
 \bigbreak
 
@@ -262,13 +263,13 @@ With the following facts established, we turn to our result.
 Suppose $k$, $V$, $G$, $S$, and $R$ are as above. Explicitly, suppose $k$ is a perfect field of characteristic $p>0$, $V$ is an $n$-dimensional $k$-vector space, $G$ is a finite small subgroup of $\GL(V)$ such that $p\nmid\lvert G\rvert$, $S$ is $k[x_{1},\ldots,x_{n}]$ or $k\llbracket x_{1},\ldots,x_{n}\rrbracket$, and $R=S^{G}$. There exists an integer $e_{0}\geq0$ such that for every $e\geq e_{0}$:
 \begin{enumerate}
 \item $\displaystyle\Fe R\cong\bigoplus_{\rho\in\Irr(G)}M_{\rho}^{\oplus m(e,\rho)}$, and $m(e,\rho)>0$ for \emph{every} $\rho\in\Irr(G)$;
-\item $\add_{R}(\Fe R)=\add_{R}(S)=\CM(R)$, where $\CM(R)$ is the category of maximal Cohen-Macaulay modules of $R$, i.e., the full subcategory of finitely generated $R$-modules whose depth equals $\dim R$;
-\item $\Lambda_{e}:=\End_{R}(\Fe R)$ is Morita equivalent to $S\#G$, so in particular $\gldim\Lambda_{e}=\dim R=n$ and in fact $\Lambda_{e}$ is homologically homogeneous, hence a noncommutative crepant resolution of $R$.
+\item $\add_{R}(\Fe R)=\add_{R}(S)$ and when $\dim R=2$, there is a further equivalence to $\CM(R)$, the category of maximal Cohen-Macaulay modules of $R$, i.e., the full subcategory of finitely generated $R$-modules whose depth equals $\dim R$;
+\item $\Lambda_{e}:=\End_{R}(\Fe R)$ is Morita equivalent to $S\#G$, so in particular $\gldim\Lambda_{e}=\dim R=n<\infty$, hence a noncommutative resolution of $R$. If $G\subseteq\SL(V)$, then $\Lambda_{e}$ is furthermore homologically homogeneous, hence crepant.
 \end{enumerate}
 In particular, \cref{conj:FMS} holds for such an $R$.
 \end{thm}
 
-Note that this extends \cite[Prop.\ 7.5]{FMS19} in two ways: first, we treat all tame quotient singularities, not only simplicial toric ones, and second, we obtain the crepant conclusion directly via a Morita equivalence between the endormorphism ring and $S\#G$, rather than by constructing explicit resolutions of the simple modules.
+Note that this extends \cite[Prop.\ 7.5]{FMS19} in two ways: first, we treat all tame quotient singularities, not only simplicial toric ones, and second, we obtain the conclusion directly via a Morita equivalence between the endormorphism ring and $S\#G$, rather than by constructing explicit resolutions of the simple modules.
 
 Additionally, note that we have yet to explicitly state that $R$ satisfies the hypotheses of \cref{conj:FMS}. Indeed, in \cref{cor:S^G_is_sFreg} we will show that $R$ is strongly $F$-regular, and in \cref{cor:S^G_is_FFRT} we will show that $R$ has FFRT.
 
@@ -336,7 +337,7 @@ Thus every $S$-split surjection of $S\#G$-modules is in fact $S\#G$-split as wel
 \end{proof}
 
 \begin{rmk}\label{rmk:FeS_decomposition}
-The indecomposable projective $S\#G$-modules are exactly those of the form $S\otimes_{k}V_{\rho}$ for $\rho\in\Irr(G)$. Note by \cref{lem:FeS_is_projective_skew_module} that $\Fe S$ is one such indecomposable projective. Every $S\otimes_{k}V_{\rho}$ has an associated graded endomorphism ring $\End_{S\#G}(S\otimes_{k}V_{\rho})$ which is isomorphic to $\End_{kG}(V_{\rho})=k$. Since $k$ is local and $S$ and $S\#G$ are $\NN$-graded and module-finite over $S$, we may apply the graded Krull-Schmidt theorem to obtain an isomorphism
+The indecomposable projective $S\#G$-modules are exactly those of the form $S\otimes_{k}V_{\rho}$ for $\rho\in\Irr(G)$. Note by \cref{lem:FeS_is_projective_skew_module} that $\Fe S$ is projective, hence a direct sum of these indecomposable projectives. Every $S\otimes_{k}V_{\rho}$ has an associated graded endomorphism ring $\End_{S\#G}(S\otimes_{k}V_{\rho})$ which is isomorphic to $\End_{kG}(V_{\rho})$, which is $k$ when $k$ is algebraically closed, or is just a division ring for arbitrary perfect $k$ (but in either case, local). Since $\End_{kG}(V_{\rho})$ is local and $S$ and $S\#G$ are $\NN$-graded and module-finite over $S$, we may apply the graded Krull-Schmidt theorem to obtain an isomorphism
 \begin{align*}
 \Fe S\cong\bigoplus_{\rho\in\Irr(G)}(S\otimes_{k}V_{\rho})^{\oplus m(e,\rho)}
 \end{align*}
@@ -368,9 +369,13 @@ since $\fm\Fe S=\Fe(\fm^{[q]}S)=\Fe(x_{1}^{q},\ldots,x_{n}^{q})$. Write $A_{e}=S
 \begin{align*}
 m(e,\rho)=[A_{e}:V_{\rho^{(1/q)}}].
 \end{align*}
-Therefore $m(e,\rho)>0$ for all $\rho$ if and only if every irreducible occurs in $A_{e}$. As graded $G$-representations, $A_{e}\supseteq\bigoplus_{d\leq n(q-1)}\Sym^{d}(V)$. Since $G$ is a subgroup of $\GL(V)$, $V$ is a faithful representation, and along with the fact that $p\nmid\lvert G\rvert$, we can deduce that every irreducible $V_{\sigma}$ occurs in $\Sym^{d_{\sigma}}(V)$ for some $d_{\sigma}$ depending on $\sigma$, by Burnside-Molien \cite[Ch.\ 2]{Ben93}. Let $d_{0}=\max_{\sigma}d_{\sigma}$. Let $e_{0}$ satisfy $n(p^{e_{0}}-1)\geq d_{0}$. This ensures that $m(e,\rho)>0$ for all $\rho$ and all $e\geq e_{0}$. Therefore (1) is shown.
+Therefore $m(e,\rho)>0$ for all $\rho$ if and only if every irreducible occurs in $A_{e}$. As graded $G$-representations,
+\begin{align*}
+A_{e}\supseteq\bigoplus_{d\leq q-1}\Sym^{d}(V).
+\end{align*}
+Since $G$ is a subgroup of $\GL(V)$, $V$ is a faithful representation, and along with the fact that $p\nmid\lvert G\rvert$, we can deduce that every irreducible $V_{\sigma}$ occurs in $\Sym^{d_{\sigma}}(V)$ for some $d_{\sigma}$ depending on $\sigma$, by Burnside-Molien \cite[Ch.\ 2]{Ben93}. Let $d_{0}=\max_{\sigma}d_{\sigma}$. Let $e_{0}$ satisfy $p^{e_{0}}-1\geq d_{0}$. This ensures that $m(e,\rho)>0$ for all $\rho$ and all $e\geq e_{0}$. Therefore (1) is shown.
 
-To show (2), we use the fact that $S$ and $\Fe R$ decompose into sums of $M_{\rho}$ along with fact (1). In particular, for $e\geq e_{0}$, since both $S$ and $\Fe R$ have the exact same indecomposable summands $M_{\rho}$, they generate the same additive subcategories, which furthermore is all of $\CM(R)$ by finite Cohen-Macaulay type.
+To show (2), we use the fact that $S$ and $\Fe R$ decompose into sums of $M_{\rho}$ along with fact (1). In particular, for $e\geq e_{0}$, since both $S$ and $\Fe R$ have the exact same indecomposable summands $M_{\rho}$, they generate the same additive subcategories, which for $\dim R=2$ is all of $\CM(R)$ by finite Cohen-Macaulay type \cite{Aus86}, \cite[Ch.\ 10-11]{Yos90}, \cite[Ch.\ 5]{LW12}.
 
 Finally, set $\Lambda_{e}=\End_{R}(\Fe R)$. For (3), use \cref{rmk:calculating_gldim_on_simples}, from which we know $\Hom_{R}(N,-)\colon\add_{R}(N)\xrightarrow{\sim}\proj(\End_{R}(N))$. Since $\add_{R}(\Fe R)=\add_{R}(S)$ by (2), the categories $\proj(\Lambda_{e})$ and $\proj(S\#G)$ are equivalent, so $\Lambda_{e}$ and $S\#G\cong\End_{R}(S)$ are Morita equivalent. Since global dimension and homological homogeneity are Morita invariant, $\gldim\Lambda_{e}=\gldim(S\#G)=\dim R=n$, and $\Lambda_{e}$ is homologically homogeneous. Since $R$ is Cohen-Macaulay, $\Fe R$ is maximal Cohen-Macaulay, hence reflexive, and therefore $\Lambda_{e}$ is a noncommutative crepant resolution of $R$.
 \end{proof}
@@ -382,7 +387,7 @@ A normal affine toric variety is a finite quotient singularity precisely when it
 \end{rmk}
 
 \begin{rmk}\label{rmk:tame_quotient_effective_bound_e}
-Note that while this proof is less directly constructive than that of \cite{FMS19}, in that it does not build the projective resolutions of the simple modules explicitly, it does give an effective bound $e_{0}$. Any $e$ such that $p^{e}\geq1+\frac{1}{n}\max_{\sigma}d_{\sigma}$ will work, where $d_{\sigma}$ is the least degree in which $V_{\sigma}$ occurs in $\Sym(V)$. When $G$ is abelian, $d_{\sigma}\leq\lvert G\rvert$, so $p^{e_{0}}\gtrsim\lvert G\rvert/n$. Thus we know explicitly the eventual behavior of $\gldim\End_{R}(\Fe R)$; after this $e_{0}$ it is constant and equal to $\dim R$.
+Note that while this proof is less directly constructive than that of \cite{FMS19}, in that it does not build the projective resolutions of the simple modules explicitly, it does give an effective bound $e_{0}$. Any $e$ such that $p^{e}\geq1+\max_{\sigma}d_{\sigma}$ will work, where $d_{\sigma}$ is the least degree in which $V_{\sigma}$ occurs in $\Sym(V)$. When $G$ is abelian, $d_{\sigma}\leq\lvert G\rvert$, so $p^{e_{0}}\gtrsim\lvert G\rvert$. Thus we know explicitly the eventual behavior of $\gldim\End_{R}(\Fe R)$; after this $e_{0}$ it is constant and equal to $\dim R$.
 \end{rmk}
 
 \begin{rmk}
@@ -451,7 +456,7 @@ If $R=S^{G}$ is a small tame quotient singularity (see \cref{subsec:tame_quotien
 \begin{align*}
 \gldim\Gamma=\gldim(S\#G)=\gldim\Lambda_{e}=\dim R 
 \end{align*}
-for $e\gg0$, and \cref{conj:FMS} holds, moreover the resolution is crepant, as we showed directly in \cref{thm:tame_quotient_singularities}.
+for $e\gg0$, and \cref{conj:FMS} holds, moreover the resolution is crepant for $G\subseteq\SL(V)$ for $(V, G)$ tame, as we showed directly in \cref{thm:tame_quotient_singularities}.
 \end{ex}
 
 \begin{rmk}
